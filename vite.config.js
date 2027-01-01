@@ -1,1 +1,4 @@
-export default { build: { chunkSizeWarningLimit: 800 } };
+export default {
+  css: { postcss: { plugins: [] } },
+  build: { chunkSizeWarningLimit: 800 }
+};
