@@ -16,6 +16,11 @@ button{font:inherit;background:var(--acc);color:#171b14;border:0;padding:10px 26
 #x{left:50%;top:50%}#x i{position:absolute;background:var(--ink);width:2px;height:8px;left:-1px;top:-4px}
 #mid{left:50%;top:32%;transform:translate(-50%);font-size:30px;white-space:nowrap}
 #dmg{box-shadow:inset 0 0 120px var(--bad);opacity:0}
-#scope{background:radial-gradient(circle,transparent 34vmin,#000 34.5vmin);display:none}
+#scope{background:radial-gradient(circle,transparent 27.8vmin,#080a0c 28.1vmin);display:none}
+#scope:before{content:"";position:absolute;left:50%;top:50%;width:56vmin;height:56vmin;transform:translate(-50%,-50%);border:2px solid #b7c2c5;border-radius:50%;box-shadow:0 0 0 4px #080a0c, inset 0 0 12px #0008}
+#scope span{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(28vmin + 18px));padding:3px 9px;border:1px solid #b7c2c5;border-radius:12px;background:#080a0ccc;color:#eae6d6;font:600 14px/1.2 Arial,sans-serif}
+#scope i{position:absolute;left:50%;top:50%;display:block;background:#d9e0df;opacity:.8}
+#scope i:first-of-type{width:18px;height:2px;transform:translate(-50%,-50%)}
+#scope i:last-of-type{width:2px;height:18px;transform:translate(-50%,-50%)}
 #touch{display:none}#touch button{position:fixed;margin:0;padding:0;width:58px;height:58px;border-radius:50%;background:#eae6d633;color:#fff;border:2px solid #eae6d688;touch-action:none}
 #stick{position:fixed;width:90px;height:90px;border-radius:50%;border:2px solid #eae6d666;display:none;pointer-events:none}

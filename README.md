@@ -14,7 +14,7 @@ Browser FPS deathmatch against five bots, built with Three.js and Vite.
 3. Keep the detected Vite preset (build `npm run build`, output `dist`) and click Deploy.
 
 ## Test checklist
-- Move, look, shoot, aim, reload, switch weapons, jump, crouch
+- Move, look, shoot, aim (2× scope on all weapons except shotgun), reload, switch weapons, jump, crouch
 - Pause, resume, restart, finish a match
 - On a phone in landscape: joystick, look, fire while moving
 

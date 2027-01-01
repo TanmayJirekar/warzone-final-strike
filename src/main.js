@@ -41,7 +41,7 @@ const out=[];for(let c=prev.get(s);c>=0;c=prev.get(c))out.push([mid(c%N),mid(c/N
 let AC;function snd(f,dur,v=1,type){if(!AC)return;v*=+$('vol').value;if(v<=.001)return;const t=AC.currentTime,g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);g.connect(AC.destination);
 if(type){const o=AC.createOscillator();o.type=type;o.frequency.value=f;o.connect(g);o.start();o.stop(t+dur)}else{const b=AC.createBuffer(1,AC.sampleRate*dur|0,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=AC.createBufferSource(),l=AC.createBiquadFilter();s.buffer=b;l.frequency.value=f;s.connect(l).connect(g);s.start()}}
 // weapons: name,damage,delay,mag,reload,spread,kick,range,pellets,auto,aimFov,length,soundHz
-const W=[['Assault rifle',24,.1,30,2,.018,.012,60,1,1,50,.7,2200],['SMG',17,.07,35,1.6,.03,.009,30,1,1,58,.5,3200],['Shotgun',13,.85,7,2.4,.075,.06,18,8,0,62,.75,900],['Sniper',92,1.3,5,2.8,.05,.08,120,1,0,18,1,1400],['Pistol',30,.22,12,1.2,.016,.022,40,1,0,62,.28,2600]];
+const W=[['Assault rifle',24,.1,30,2,.018,.012,60,1,1,37.5,.7,2200],['SMG',17,.07,35,1.6,.03,.009,30,1,1,37.5,.5,3200],['Shotgun',13,.85,7,2.4,.075,.06,18,8,0,62,.75,900],['Sniper',92,1.3,5,2.8,.05,.08,120,1,0,37.5,1,1400],['Pistol',30,.22,12,1.2,.016,.022,40,1,0,37.5,.28,2600]];
 const dark=new T.MeshStandardMaterial({color:0x22252a,metalness:.7,roughness:.4}),tan=new T.MeshStandardMaterial({color:0x8a7a55}),skin=new T.MeshStandardMaterial({color:0x2e3326});
 const part=(p,w,h,d,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);p.add(o);return o};
 const guns=W.map((w,i)=>{const g=new T.Group(),L=w[11];part(g,.08,.11,L*.6,0,0,0,i%2?tan:dark);const b=new T.Mesh(new T.CylinderGeometry(.022,.022,L*.6,10),dark);b.rotation.x=Math.PI/2;b.position.set(0,.015,-L*.55);g.add(b);
@@ -108,7 +108,7 @@ $('am').textContent=`${W[w][0]}  ${rl>0?'Reloading':ammo[w]+' / '+W[w][3]}`;
 $('board').textContent=innerWidth>700?table():'';$('feed').textContent=feed.filter(f=>f[0]>t).slice(-4).map(f=>f[1]).join('\n');
 $('mid').textContent=me.dead?'Respawning in '+Math.ceil(me.dead-t):msgT>t?msg:t<me.prot?'Spawn protection':'';
 const gap=6+W[w][5]*200+kick*14+(keys.moving?6:0);[...$('x').children].forEach((c,i)=>c.style.transform=`rotate(${i*90}deg) translateY(${-gap}px)`);$('x').hidden=ads>.5;
-$('scope').style.display=w==3&&ads>.8?'block':'none';$('dmg').style.opacity*=.93}
+$('scope').style.display=w!==2&&ads>.8?'block':'none';$('dmg').style.opacity*=.93}
 function show(state){st=state;const p=state==='play';$('menu').style.display=p?'none':'flex';$('hud').hidden=state==='menu';$('touch').style.display=p&&touch?'block':'none';
 $('resume').hidden=state!=='pause';$('quit').hidden=state==='menu';$('opts').hidden=state==='over';$('play').textContent=state==='menu'?'Play deathmatch':state==='over'?'Play again':'Restart match';
 if(!p){fire=aim=false;keys={};joy.x=joy.y=0;$('stick').style.display='none';if(document.pointerLockElement)document.exitPointerLock()}}
